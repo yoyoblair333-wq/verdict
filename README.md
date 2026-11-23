@@ -18,9 +18,9 @@ VERDICT v2 / **Milestone 3** adds two new Intelligent Contracts and a new verdic
 
 **Policy note (2026-11-02).** The original review rule — *"No escrow, paid-work, credentials or reputation features"* (REVIEW.md) — still stands and is not deleted. v2's reputation is **opt-in, self-sovereign, address-only and domain-scoped** to settlement outcomes the agent itself published, and the new domain is **verdict-only (no money moves)**. The reconciliation is recorded as a dated v2 note in [docs/DECISIONS.md](docs/DECISIONS.md) (ADR-025) and [REVIEW.md](REVIEW.md); see also [MILESTONE_3.md](docs/MILESTONE_3.md#policy-reconciliation).
 
-**Status (honest).** Both contracts compile and are covered by the direct-mode test tier; **no new on-chain deployment is claimed** for them. The milestone evidence is the GitHub diff plus the existing owner-deployed `JudgeRouter` at studionet `0xEe9AB3e45005E97dA53BFE570412f30D6F2C1e64`.
+**Status (2026-11-23): live on studionet.** SettlementCourt [`0xeac20A54…92371a`](https://explorer-studio.genlayer.com/address/0xeac20A54E1DcF266555E4d41F48f7e67F092371a) and ReputationLedger [`0xc07c6a94…3B927b`](https://explorer-studio.genlayer.com/address/0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b) were driven through 19 transactions, all finalized with majority agreement: four cases (PARTIAL, FULFILLED, a refused unredacted case, and NOT_FULFILLED through the full 3 → 5 → 7 ladder), two opt-in bridges and one declined bridge. Every transaction: [docs/SETTLEMENT_LIVE_EVIDENCE.md](docs/SETTLEMENT_LIVE_EVIDENCE.md). The web app's [Settlement Court page](https://yoyoblair333-wq.github.io/verdict/settlement.html) reads both contracts live.
 
-**Fork it / build on it.** VERDICT is meant to be forked. If you ship a GenLayer Intelligent Contract starting from this repo, use GenLayer referral code **`JTR01FHP`** so the referral is credited.
+**Fork it / build on it.** VERDICT is meant to be forked. If you ship a GenLayer Intelligent Contract starting from this repo, sign up at [portal.genlayer.foundation/?ref=JTR01FHP](https://portal.genlayer.foundation/?ref=JTR01FHP) (referral code **`JTR01FHP`**) so the referral is credited.
 
 ---
 

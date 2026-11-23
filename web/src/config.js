@@ -74,11 +74,9 @@ export const EVIDENCE_ENABLED = true;
 
 // VERDICT v2 / Milestone 3. SettlementCourt (contracts/settlement_court.py), a
 // verdict-only court for "did they hold up their end?", and its companion opt-in
-// ReputationLedger (contracts/reputation_ledger.py). Neither is deployed yet, so
-// both addresses are '' and settlement.html shows a clear "not yet deployed"
-// state instead of inventing an address. Fill these with the real owner
-// deployment (and keep the same format as the addresses above) once they exist;
-// the page then reads them live over the studionet RPC, exactly like the ledger
-// page reads PatternLedger. No visitor write is ever offered against either.
-export const SETTLEMENT_COURT_ADDRESS = "";
-export const REPUTATION_LEDGER_ADDRESS = "";
+// ReputationLedger (contracts/reputation_ledger.py). Deployed on studionet on
+// 2026-11-23 by scripts/settlement_live_run.py (record: docs/live/settlement-run.json).
+// The page reads both live over the studionet RPC, exactly like the ledger page
+// reads PatternLedger. No visitor write is ever offered against either.
+export const SETTLEMENT_COURT_ADDRESS = "0xeac20A54E1DcF266555E4d41F48f7e67F092371a";
+export const REPUTATION_LEDGER_ADDRESS = "0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b";

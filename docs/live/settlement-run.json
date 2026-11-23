@@ -1,0 +1,1387 @@
+{
+ "network": "studionet (chain 61999, https://studio.genlayer.com/api)",
+ "steps": [
+  {
+   "step": "deploy_settlement_court",
+   "tx": "0x834c34a4c401941d3742a8b2ec763dbfb1f849553b08c97d47765750fd3b9671",
+   "sent_at": "2026-11-23T18:42:13Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "deploy_reputation_ledger",
+   "tx": "0xeb81531db0a346d9a83dda385c249b00e5cd8e2f90f45f3ab7fbc2d86bb5ae17",
+   "sent_at": "2026-11-23T18:42:28Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "pro_opts_in",
+   "tx": "0xcde5b071d9f099e55166102622317935b666382cee06ed7cda1a17cb580c9e5d",
+   "sent_at": "2026-11-23T18:42:42Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case1_open_tier1",
+   "tx": "0x2de2e0d6ae846445de1fd5a9c227a90300bcad531930002a732b0c6e892c8a48",
+   "sent_at": "2026-11-23T18:44:04Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case1_appeal_by_subject_tier2",
+   "tx": "0x8dba0a445b19bda10ec9fb18ece4a471797648db3915f37992149e35a626d6e2",
+   "sent_at": "2026-11-23T18:44:55Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "timeout"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "timeout"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case1_finalize",
+   "tx": "0xb5e8f7a3f63ef2a6b1f3e10eab953d5a82a01b96e85aa7502463ff7a3a1d1293",
+   "sent_at": "2026-11-23T18:46:35Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case1_bridge_record_outcome",
+   "tx": "0x73078c11c0abffeaf5001492b5509e8c5b8db3528a80bddb172b5542f0ce656a",
+   "sent_at": "2026-11-23T18:46:49Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case1_mark_bridged",
+   "tx": "0x60b6c295381195c11e1b25463a75010c82b1ab0dd4906c687a6116e1f253d626",
+   "sent_at": "2026-11-23T18:47:03Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case2_open_tier1",
+   "tx": "0xdb13595ebd08788292fdbc465e05a66245d48d52955fb1b095f6117eac3e7868",
+   "sent_at": "2026-11-23T18:47:19Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case2_finalize",
+   "tx": "0xedd3c37baafc32d0ad88502812b36cc6ac27a5a9328f4ee7c6c9a912c3ff8263",
+   "sent_at": "2026-11-23T18:47:54Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "agree"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "agree"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case2_bridge_attempt_not_opted_in",
+   "tx": "0xdc84f6a1afd396fc24b9f1388f178dad9cc461ba32c72445e0759858556082c8",
+   "sent_at": "2026-11-23T18:48:07Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case2_mark_bridged",
+   "tx": "0xc1814a72cb6d1cc47773f8575b7b19696eeafccbab2957287b32a0c48daaa8f0",
+   "sent_at": "2026-11-23T18:48:19Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case3_unredacted_must_be_refused",
+   "tx": "0x30eae4b085139cd8797d3f8e5a431a410522b2171b3633843135a882f7b2bbba",
+   "sent_at": "2026-11-23T18:48:32Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "ERROR",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": "[REJECTED] terms are not redacted (digits); redact before submitting",
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "ERROR",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": "[REJECTED] terms are not redacted (digits); redact before submitting",
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case4_open_tier1",
+   "tx": "0x54b5b9fb26b1a309603851933bb87c5046772a259cf46e9a1f6cc27bec42c9f8",
+   "sent_at": "2026-11-23T18:51:05Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case4_appeal_by_subject_tier2",
+   "tx": "0xe0d655114cb8fd9fa12d7aa2c1ec7fd5d09e3d9361046f82ee278257717aba00",
+   "sent_at": "2026-11-23T18:51:41Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case4_appeal_by_subject_tier3",
+   "tx": "0xd671c95f430a27270857bf429494d2deab4329b30cecea59522f9083c0405dba",
+   "sent_at": "2026-11-23T18:52:29Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "idle",
+    "timeout"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "idle",
+     "timeout"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000033882"
+   }
+  },
+  {
+   "step": "case4_bridge_record_outcome",
+   "tx": "0xf67c12b6fb2cd29276643f5446485b1742cdbd5ea790b0cbedf7608e0aa8c72a",
+   "sent_at": "2026-11-23T18:53:41Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case4_mark_bridged",
+   "tx": "0x687266ace36f3cc1ade6cfbd5d16ccebfe0c15a052e597e9cbddf7e00ee9daee",
+   "sent_at": "2026-11-23T18:53:54Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": null,
+   "fee_paid_wei": "100000000000010352",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "SUCCESS",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": null,
+    "fee_paid_wei": "100000000000010352"
+   }
+  },
+  {
+   "step": "case4_appeal_after_final_must_fail",
+   "tx": "0xbc832813869bcb1d258955092a537609ebe0c9ced67fbfdcc3c8f6d115894dda",
+   "sent_at": "2026-11-23T18:54:09Z",
+   "status": "decided/accepted",
+   "result": "MAJORITY_AGREE",
+   "execution": "ERROR",
+   "votes": [
+    "agree",
+    "agree",
+    "agree",
+    "agree",
+    "idle"
+   ],
+   "error": "[EXPECTED] the case is final",
+   "fee_paid_wei": "100000000000033882",
+   "latest": {
+    "status": "finalized/accepted",
+    "result": "MAJORITY_AGREE",
+    "execution": "ERROR",
+    "votes": [
+     "agree",
+     "agree",
+     "agree",
+     "agree",
+     "idle"
+    ],
+    "error": "[EXPECTED] the case is final",
+    "fee_paid_wei": "100000000000033882"
+   }
+  }
+ ],
+ "roles": {
+  "owner": "0x1E2eF607D86013dC56Ce6D10552e9DC7a8992ff7",
+  "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+  "pro": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+  "quiet": "0x6bB9D922b031969dfDB4e2143B9F298254E20143"
+ },
+ "funded_owner": true,
+ "funded_claimant": true,
+ "funded_pro": true,
+ "funded_quiet": true,
+ "deploy_settlement_court_address": "0xeac20A54E1DcF266555E4d41F48f7e67F092371a",
+ "deploy_reputation_ledger_address": "0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b",
+ "explorer": {
+  "SettlementCourt": "https://explorer-studio.genlayer.com/address/0xeac20A54E1DcF266555E4d41F48f7e67F092371a",
+  "ReputationLedger": "https://explorer-studio.genlayer.com/address/0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b"
+ },
+ "reads": {
+  "pro_opted_in": true,
+  "quiet_opted_in": false,
+  "case1_after_tier1": {
+   "appeals_upheld": 1,
+   "bridge_recorded": true,
+   "bucket": "partial",
+   "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+   "created_at": "2026-11-23T18:44:02Z",
+   "deliverables": [
+    "New home page, live and approved",
+    "Online order form that emails the shop",
+    "Mobile layout"
+   ],
+   "first_ruling": "PARTIAL",
+   "history": [
+    {
+     "at": "2026-11-23T18:44:02Z",
+     "jurors": 3,
+     "ruling": "PARTIAL",
+     "tier": 1,
+     "upheld": false,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "kept"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      },
+      {
+       "index": 2,
+       "label": "kept"
+      }
+     ]
+    },
+    {
+     "at": "2026-11-23T18:44:52Z",
+     "jurors": 5,
+     "ruling": "PARTIAL",
+     "tier": 2,
+     "upheld": true,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "kept"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      },
+      {
+       "index": 2,
+       "label": "kept"
+      }
+     ]
+    }
+   ],
+   "id": 1,
+   "jurors": 5,
+   "overturned": false,
+   "reason": "The jury found some deliverables kept and some broken.",
+   "request_key": "case1-bakery-site-2026-11-23",
+   "ruling": "PARTIAL",
+   "status": "final",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "subject_bridged": true,
+   "terms": "Client hired [NAME] to rebuild a small bakery website for a flat fee of [AMOUNT], due by [NUMBER] weeks. Agreed scope: a new home page, an online order form that emails the shop, and a mobile layout. Freelancer account: the home page went live on time and the client approved it in writing. The order form was delivered but never sends the email; the client reported it twice and got no fix. The mobile layout was delivered and the client says it works on her phone.",
+   "tier": 2,
+   "updated_at": "2026-11-23T18:47:02Z",
+   "verdicts": [
+    {
+     "index": 0,
+     "label": "kept"
+    },
+    {
+     "index": 1,
+     "label": "broken"
+    },
+    {
+     "index": 2,
+     "label": "kept"
+    }
+   ]
+  },
+  "case1_after_tier2": {
+   "appeals_upheld": 1,
+   "bridge_recorded": true,
+   "bucket": "partial",
+   "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+   "created_at": "2026-11-23T18:44:02Z",
+   "deliverables": [
+    "New home page, live and approved",
+    "Online order form that emails the shop",
+    "Mobile layout"
+   ],
+   "first_ruling": "PARTIAL",
+   "history": [
+    {
+     "at": "2026-11-23T18:44:02Z",
+     "jurors": 3,
+     "ruling": "PARTIAL",
+     "tier": 1,
+     "upheld": false,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "kept"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      },
+      {
+       "index": 2,
+       "label": "kept"
+      }
+     ]
+    },
+    {
+     "at": "2026-11-23T18:44:52Z",
+     "jurors": 5,
+     "ruling": "PARTIAL",
+     "tier": 2,
+     "upheld": true,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "kept"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      },
+      {
+       "index": 2,
+       "label": "kept"
+      }
+     ]
+    }
+   ],
+   "id": 1,
+   "jurors": 5,
+   "overturned": false,
+   "reason": "The jury found some deliverables kept and some broken.",
+   "request_key": "case1-bakery-site-2026-11-23",
+   "ruling": "PARTIAL",
+   "status": "final",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "subject_bridged": true,
+   "terms": "Client hired [NAME] to rebuild a small bakery website for a flat fee of [AMOUNT], due by [NUMBER] weeks. Agreed scope: a new home page, an online order form that emails the shop, and a mobile layout. Freelancer account: the home page went live on time and the client approved it in writing. The order form was delivered but never sends the email; the client reported it twice and got no fix. The mobile layout was delivered and the client says it works on her phone.",
+   "tier": 2,
+   "updated_at": "2026-11-23T18:47:02Z",
+   "verdicts": [
+    {
+     "index": 0,
+     "label": "kept"
+    },
+    {
+     "index": 1,
+     "label": "broken"
+    },
+    {
+     "index": 2,
+     "label": "kept"
+    }
+   ]
+  },
+  "case1_outcome": {
+   "bridgeable": false,
+   "bucket": "partial",
+   "final": true,
+   "id": 1,
+   "overturned_on_appeal": false,
+   "ruling": "PARTIAL",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13"
+  },
+  "pro_scorecard": {
+   "address": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "appeals_overturned": 0,
+   "decided_cases": 1,
+   "first_seen": "2026-11-23T18:46:47Z",
+   "fulfilled": 0,
+   "last_seen": "2026-11-23T18:46:47Z",
+   "not_fulfilled": 0,
+   "opted_in": true,
+   "partial": 1,
+   "score": 50,
+   "total_cases": 1,
+   "undecided": 0
+  },
+  "ledger_case1": {
+   "bucket": "partial",
+   "case_ref": "settlement-eac20a54e1-1",
+   "overturned": false,
+   "recorded": true,
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13"
+  },
+  "case2_outcome": {
+   "bridgeable": false,
+   "bucket": "fulfilled",
+   "final": true,
+   "id": 2,
+   "overturned_on_appeal": false,
+   "ruling": "FULFILLED",
+   "subject": "0x6bB9D922b031969dfDB4e2143B9F298254E20143"
+  },
+  "quiet_scorecard": {
+   "address": "0x6bB9D922b031969dfDB4e2143B9F298254E20143",
+   "appeals_overturned": 0,
+   "decided_cases": 0,
+   "first_seen": "",
+   "fulfilled": 0,
+   "last_seen": "",
+   "not_fulfilled": 0,
+   "opted_in": false,
+   "partial": 0,
+   "score": 0,
+   "total_cases": 0,
+   "undecided": 0
+  },
+  "court_recent": [
+   {
+    "appeals_upheld": 2,
+    "bridge_recorded": true,
+    "bucket": "not_fulfilled",
+    "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+    "created_at": "2026-11-23T18:51:03Z",
+    "deliverables": [
+     "Spanish translation of the menu",
+     "Proofread of the printed menu"
+    ],
+    "first_ruling": "NOT_FULFILLED",
+    "history": [
+     {
+      "at": "2026-11-23T18:51:03Z",
+      "jurors": 3,
+      "ruling": "NOT_FULFILLED",
+      "tier": 1,
+      "upheld": false,
+      "verdicts": [
+       {
+        "index": 0,
+        "label": "broken"
+       },
+       {
+        "index": 1,
+        "label": "broken"
+       }
+      ]
+     },
+     {
+      "at": "2026-11-23T18:51:39Z",
+      "jurors": 5,
+      "ruling": "NOT_FULFILLED",
+      "tier": 2,
+      "upheld": true,
+      "verdicts": [
+       {
+        "index": 0,
+        "label": "broken"
+       },
+       {
+        "index": 1,
+        "label": "broken"
+       }
+      ]
+     },
+     {
+      "at": "2026-11-23T18:52:28Z",
+      "jurors": 7,
+      "ruling": "NOT_FULFILLED",
+      "tier": 3,
+      "upheld": true,
+      "verdicts": [
+       {
+        "index": 0,
+        "label": "broken"
+       },
+       {
+        "index": 1,
+        "label": "broken"
+       }
+      ]
+     }
+    ],
+    "id": 3,
+    "jurors": 7,
+    "overturned": false,
+    "reason": "The jury found no judged deliverable was kept.",
+    "request_key": "case4-menu-translation-2026-11-23",
+    "ruling": "NOT_FULFILLED",
+    "status": "final",
+    "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+    "subject_bridged": true,
+    "terms": "Client paid [NAME] a deposit of [AMOUNT] to translate a restaurant menu into Spanish and to proofread the printed version before it went to the printer. Freelancer account: the translation was never sent; after the deadline passed the freelancer said they were too busy and stopped replying. The client had the menu translated by someone else and never received a proofread either. The freelancer does not dispute that nothing was delivered.",
+    "tier": 3,
+    "updated_at": "2026-11-23T18:53:52Z",
+    "verdicts": [
+     {
+      "index": 0,
+      "label": "broken"
+     },
+     {
+      "index": 1,
+      "label": "broken"
+     }
+    ]
+   },
+   {
+    "appeals_upheld": 0,
+    "bridge_recorded": false,
+    "bucket": "fulfilled",
+    "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+    "created_at": "2026-11-23T18:47:17Z",
+    "deliverables": [
+     "Three logo concepts",
+     "One round of revisions",
+     "Final vector and transparent image files"
+    ],
+    "first_ruling": "FULFILLED",
+    "history": [
+     {
+      "at": "2026-11-23T18:47:17Z",
+      "jurors": 3,
+      "ruling": "FULFILLED",
+      "tier": 1,
+      "upheld": false,
+      "verdicts": [
+       {
+        "index": 0,
+        "label": "kept"
+       },
+       {
+        "index": 1,
+        "label": "kept"
+       },
+       {
+        "index": 2,
+        "label": "kept"
+       }
+      ]
+     }
+    ],
+    "id": 2,
+    "jurors": 3,
+    "overturned": false,
+    "reason": "The jury found every judged deliverable was kept.",
+    "request_key": "case2-logo-pack-2026-11-23",
+    "ruling": "FULFILLED",
+    "status": "final",
+    "subject": "0x6bB9D922b031969dfDB4e2143B9F298254E20143",
+    "subject_bridged": true,
+    "terms": "Client paid [AMOUNT] for a logo package from [NAME]. Agreed scope: three logo concepts, one round of revisions on the chosen concept, and final files in vector and transparent image formats. Both sides agree all three concepts arrived, the revision was done the same week, and the final files were delivered and opened without problems. The client has no complaint and is asking for a record only.",
+    "tier": 1,
+    "updated_at": "2026-11-23T18:48:18Z",
+    "verdicts": [
+     {
+      "index": 0,
+      "label": "kept"
+     },
+     {
+      "index": 1,
+      "label": "kept"
+     },
+     {
+      "index": 2,
+      "label": "kept"
+     }
+    ]
+   },
+   {
+    "appeals_upheld": 1,
+    "bridge_recorded": true,
+    "bucket": "partial",
+    "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+    "created_at": "2026-11-23T18:44:02Z",
+    "deliverables": [
+     "New home page, live and approved",
+     "Online order form that emails the shop",
+     "Mobile layout"
+    ],
+    "first_ruling": "PARTIAL",
+    "history": [
+     {
+      "at": "2026-11-23T18:44:02Z",
+      "jurors": 3,
+      "ruling": "PARTIAL",
+      "tier": 1,
+      "upheld": false,
+      "verdicts": [
+       {
+        "index": 0,
+        "label": "kept"
+       },
+       {
+        "index": 1,
+        "label": "broken"
+       },
+       {
+        "index": 2,
+        "label": "kept"
+       }
+      ]
+     },
+     {
+      "at": "2026-11-23T18:44:52Z",
+      "jurors": 5,
+      "ruling": "PARTIAL",
+      "tier": 2,
+      "upheld": true,
+      "verdicts": [
+       {
+        "index": 0,
+        "label": "kept"
+       },
+       {
+        "index": 1,
+        "label": "broken"
+       },
+       {
+        "index": 2,
+        "label": "kept"
+       }
+      ]
+     }
+    ],
+    "id": 1,
+    "jurors": 5,
+    "overturned": false,
+    "reason": "The jury found some deliverables kept and some broken.",
+    "request_key": "case1-bakery-site-2026-11-23",
+    "ruling": "PARTIAL",
+    "status": "final",
+    "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+    "subject_bridged": true,
+    "terms": "Client hired [NAME] to rebuild a small bakery website for a flat fee of [AMOUNT], due by [NUMBER] weeks. Agreed scope: a new home page, an online order form that emails the shop, and a mobile layout. Freelancer account: the home page went live on time and the client approved it in writing. The order form was delivered but never sends the email; the client reported it twice and got no fix. The mobile layout was delivered and the client says it works on her phone.",
+    "tier": 2,
+    "updated_at": "2026-11-23T18:47:02Z",
+    "verdicts": [
+     {
+      "index": 0,
+      "label": "kept"
+     },
+     {
+      "index": 1,
+      "label": "broken"
+     },
+     {
+      "index": 2,
+      "label": "kept"
+     }
+    ]
+   }
+  ],
+  "court_config": {
+   "deliverable_labels": [
+    "kept",
+    "broken",
+    "disputed"
+   ],
+   "juror_names": [
+    "Devin",
+    "Noor",
+    "Sol",
+    "Wren",
+    "Gage",
+    "Pax",
+    "Juno"
+   ],
+   "labels": [
+    "FULFILLED",
+    "PARTIAL",
+    "NOT_FULFILLED",
+    "UNDECIDED"
+   ],
+   "max_deliverables": 8,
+   "max_terms_chars": 1200,
+   "next_id": 4,
+   "owner": "0x1E2eF607D86013dC56Ce6D10552e9DC7a8992ff7",
+   "paused": false,
+   "placeholders": [
+    "[LINK]",
+    "[NUMBER]",
+    "[AMOUNT]",
+    "[EMAIL]",
+    "[HANDLE]",
+    "[NAME]"
+   ],
+   "relayer": "0x1E2eF607D86013dC56Ce6D10552e9DC7a8992ff7",
+   "ruling_bucket": {
+    "FULFILLED": "fulfilled",
+    "NOT_FULFILLED": "not_fulfilled",
+    "PARTIAL": "partial",
+    "UNDECIDED": "undecided"
+   },
+   "schema": "verdict.settlement-court.v1",
+   "tier_jurors": {
+    "1": 3,
+    "2": 5,
+    "3": 7
+   }
+  },
+  "ledger_config": {
+   "outcomes": [
+    "fulfilled",
+    "partial",
+    "not_fulfilled",
+    "undecided"
+   ],
+   "owner": "0x1E2eF607D86013dC56Ce6D10552e9DC7a8992ff7",
+   "paused": false,
+   "relayer": "0x1E2eF607D86013dC56Ce6D10552e9DC7a8992ff7",
+   "schema": "verdict.reputation-ledger.v1",
+   "subjects": 1
+  },
+  "ledger_recent": [
+   {
+    "address": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+    "appeals_overturned": 0,
+    "decided_cases": 2,
+    "first_seen": "2026-11-23T18:46:47Z",
+    "fulfilled": 0,
+    "last_seen": "2026-11-23T18:53:39Z",
+    "not_fulfilled": 1,
+    "partial": 1,
+    "score": 25,
+    "total_cases": 2,
+    "undecided": 0
+   }
+  ],
+  "case4_after_tier1": {
+   "appeals_upheld": 0,
+   "bridge_recorded": false,
+   "bucket": "not_fulfilled",
+   "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+   "created_at": "2026-11-23T18:51:03Z",
+   "deliverables": [
+    "Spanish translation of the menu",
+    "Proofread of the printed menu"
+   ],
+   "first_ruling": "NOT_FULFILLED",
+   "history": [
+    {
+     "at": "2026-11-23T18:51:03Z",
+     "jurors": 3,
+     "ruling": "NOT_FULFILLED",
+     "tier": 1,
+     "upheld": false,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "broken"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      }
+     ]
+    }
+   ],
+   "id": 3,
+   "jurors": 3,
+   "overturned": false,
+   "reason": "The jury found no judged deliverable was kept.",
+   "request_key": "case4-menu-translation-2026-11-23",
+   "ruling": "NOT_FULFILLED",
+   "status": "judged",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "subject_bridged": false,
+   "terms": "Client paid [NAME] a deposit of [AMOUNT] to translate a restaurant menu into Spanish and to proofread the printed version before it went to the printer. Freelancer account: the translation was never sent; after the deadline passed the freelancer said they were too busy and stopped replying. The client had the menu translated by someone else and never received a proofread either. The freelancer does not dispute that nothing was delivered.",
+   "tier": 1,
+   "updated_at": "2026-11-23T18:51:03Z",
+   "verdicts": [
+    {
+     "index": 0,
+     "label": "broken"
+    },
+    {
+     "index": 1,
+     "label": "broken"
+    }
+   ]
+  },
+  "case4_after_tier2": {
+   "appeals_upheld": 1,
+   "bridge_recorded": false,
+   "bucket": "not_fulfilled",
+   "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+   "created_at": "2026-11-23T18:51:03Z",
+   "deliverables": [
+    "Spanish translation of the menu",
+    "Proofread of the printed menu"
+   ],
+   "first_ruling": "NOT_FULFILLED",
+   "history": [
+    {
+     "at": "2026-11-23T18:51:03Z",
+     "jurors": 3,
+     "ruling": "NOT_FULFILLED",
+     "tier": 1,
+     "upheld": false,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "broken"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      }
+     ]
+    },
+    {
+     "at": "2026-11-23T18:51:39Z",
+     "jurors": 5,
+     "ruling": "NOT_FULFILLED",
+     "tier": 2,
+     "upheld": true,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "broken"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      }
+     ]
+    }
+   ],
+   "id": 3,
+   "jurors": 5,
+   "overturned": false,
+   "reason": "The jury found no judged deliverable was kept.",
+   "request_key": "case4-menu-translation-2026-11-23",
+   "ruling": "NOT_FULFILLED",
+   "status": "judged",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "subject_bridged": false,
+   "terms": "Client paid [NAME] a deposit of [AMOUNT] to translate a restaurant menu into Spanish and to proofread the printed version before it went to the printer. Freelancer account: the translation was never sent; after the deadline passed the freelancer said they were too busy and stopped replying. The client had the menu translated by someone else and never received a proofread either. The freelancer does not dispute that nothing was delivered.",
+   "tier": 2,
+   "updated_at": "2026-11-23T18:51:39Z",
+   "verdicts": [
+    {
+     "index": 0,
+     "label": "broken"
+    },
+    {
+     "index": 1,
+     "label": "broken"
+    }
+   ]
+  },
+  "case4_after_tier3": {
+   "appeals_upheld": 2,
+   "bridge_recorded": false,
+   "bucket": "not_fulfilled",
+   "claimant": "0xe2FaCc2071aEB45d045706b07bad15F7201CdB2A",
+   "created_at": "2026-11-23T18:51:03Z",
+   "deliverables": [
+    "Spanish translation of the menu",
+    "Proofread of the printed menu"
+   ],
+   "first_ruling": "NOT_FULFILLED",
+   "history": [
+    {
+     "at": "2026-11-23T18:51:03Z",
+     "jurors": 3,
+     "ruling": "NOT_FULFILLED",
+     "tier": 1,
+     "upheld": false,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "broken"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      }
+     ]
+    },
+    {
+     "at": "2026-11-23T18:51:39Z",
+     "jurors": 5,
+     "ruling": "NOT_FULFILLED",
+     "tier": 2,
+     "upheld": true,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "broken"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      }
+     ]
+    },
+    {
+     "at": "2026-11-23T18:52:28Z",
+     "jurors": 7,
+     "ruling": "NOT_FULFILLED",
+     "tier": 3,
+     "upheld": true,
+     "verdicts": [
+      {
+       "index": 0,
+       "label": "broken"
+      },
+      {
+       "index": 1,
+       "label": "broken"
+      }
+     ]
+    }
+   ],
+   "id": 3,
+   "jurors": 7,
+   "overturned": false,
+   "reason": "The jury found no judged deliverable was kept.",
+   "request_key": "case4-menu-translation-2026-11-23",
+   "ruling": "NOT_FULFILLED",
+   "status": "final",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "subject_bridged": false,
+   "terms": "Client paid [NAME] a deposit of [AMOUNT] to translate a restaurant menu into Spanish and to proofread the printed version before it went to the printer. Freelancer account: the translation was never sent; after the deadline passed the freelancer said they were too busy and stopped replying. The client had the menu translated by someone else and never received a proofread either. The freelancer does not dispute that nothing was delivered.",
+   "tier": 3,
+   "updated_at": "2026-11-23T18:52:28Z",
+   "verdicts": [
+    {
+     "index": 0,
+     "label": "broken"
+    },
+    {
+     "index": 1,
+     "label": "broken"
+    }
+   ]
+  },
+  "case4_outcome": {
+   "bridgeable": true,
+   "bucket": "not_fulfilled",
+   "final": true,
+   "id": 3,
+   "overturned_on_appeal": false,
+   "ruling": "NOT_FULFILLED",
+   "subject": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13"
+  },
+  "pro_scorecard_after_case4": {
+   "address": "0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13",
+   "appeals_overturned": 0,
+   "decided_cases": 2,
+   "first_seen": "2026-11-23T18:46:47Z",
+   "fulfilled": 0,
+   "last_seen": "2026-11-23T18:53:39Z",
+   "not_fulfilled": 1,
+   "opted_in": true,
+   "partial": 1,
+   "score": 25,
+   "total_cases": 2,
+   "undecided": 0
+  }
+ },
+ "finished_at": "2026-11-23T18:54:26Z",
+ "contracts": {
+  "SettlementCourt (deploy_settlement_court)": {
+   "address": "0xeac20A54E1DcF266555E4d41F48f7e67F092371a",
+   "explorer": "https://explorer-studio.genlayer.com/address/0xeac20A54E1DcF266555E4d41F48f7e67F092371a"
+  },
+  "ReputationLedger (deploy_reputation_ledger)": {
+   "address": "0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b",
+   "explorer": "https://explorer-studio.genlayer.com/address/0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b"
+  }
+ }
+}

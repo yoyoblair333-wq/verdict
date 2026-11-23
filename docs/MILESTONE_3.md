@@ -1,6 +1,11 @@
 # Milestone 3: Settlement Court and the opt-in Reputation Ledger ("Did they hold up their end?")
 
-Status (2026-11-02): **two new Intelligent Contracts added to the repo, compiled and covered by the direct-mode test tier; not yet deployed on-chain.** The milestone evidence is the GitHub diff plus the existing, owner-deployed `JudgeRouter` on studionet at `0xEe9AB3e45005E97dA53BFE570412f30D6F2C1e64` — the engine lineage these two contracts extend. No new on-chain deployment or live run is claimed here; see [What is proven vs. assumed](#what-is-proven-vs-assumed).
+Status (updated 2026-11-23): **both new Intelligent Contracts are deployed on GenLayer studionet and were driven through a full live run: 19 transactions, all FINALIZED with majority agreement**, including a complete 3 → 5 → 7 appeal ladder, two opt-in reputation bridges, a declined bridge for a non-opted-in address, and two adversarial calls the contracts correctly refused. Addresses, every transaction and the state read back are in [SETTLEMENT_LIVE_EVIDENCE.md](SETTLEMENT_LIVE_EVIDENCE.md) (rendered from [`docs/live/settlement-run.json`](live/settlement-run.json)); the web app's Settlement Court page reads both contracts live. See [Live run](#live-run-2026-11-23).
+
+| Contract | studionet address |
+|---|---|
+| SettlementCourt | [`0xeac20A54E1DcF266555E4d41F48f7e67F092371a`](https://explorer-studio.genlayer.com/address/0xeac20A54E1DcF266555E4d41F48f7e67F092371a) |
+| ReputationLedger | [`0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b`](https://explorer-studio.genlayer.com/address/0xc07c6a94f92EC03395C5Ab5db7519e526D3B927b) |
 
 - [`contracts/settlement_court.py`](../contracts/settlement_court.py) — **SettlementCourt**, a new verdict domain for handshake / freelance agreements.
 - [`contracts/reputation_ledger.py`](../contracts/reputation_ledger.py) — **ReputationLedger**, an ERC-8004-style, opt-in, address-only settlement track record.
@@ -137,31 +142,44 @@ VERDICT v2 adds a settlement domain and an opt-in reputation ledger. That looks,
 
 So the rule and the new work are consistent: v2 extends the *question* VERDICT answers ("did they hold up their end?") and lets an agent carry its *own* final, public outcome into an opt-in record — while keeping the two bright lines the rule was protecting: **no money moves, and nobody is scored without their own consent.** This is a deliberate, documented scope expansion, not a quiet reversal of the 2026-10-30 rule.
 
-## What is proven vs. assumed
+## Live run (2026-11-23)
 
-Honest framing, in the project's usual style.
+`python scripts/settlement_live_run.py` deployed both contracts from a throwaway owner key (which also acts as the relayer) and ran four cases. Every value below is what the chain returned; every transaction reached FINALIZED with MAJORITY_AGREE.
 
-**Proven (in this repository, as of 2026-11-02):**
+| Case | What happened | Result read back from the chain |
+|---|---|---|
+| 1. Bakery website (home page, order form that never emails, mobile layout) | Opened at Tier 1 (3 jurors); **the judged freelancer appealed** to Tier 2 (5 jurors); owner finalized; relayer bridged | Tier 1 and Tier 2 both: kept / **broken** / kept → **PARTIAL**. `appeals_upheld = 1`, `overturned = false`. Ledger case `settlement-eac20a54e1-1` recorded as `partial` |
+| 2. Logo package, fully delivered, about an address that **never opted in** | Opened, finalized, bridge attempted | Ruling **FULFILLED**. The ledger **declined** to score the address (`opted_in = false`, zero counts); the court records `bridge_recorded = false` |
+| 3. Unredacted case (raw email, phone number, dollar amount) | Opened | **Refused before any model call**: `[REJECTED] terms are not redacted (digits)` |
+| 4. Menu translation never delivered | **Full ladder**: Tier 1 (3) → Tier 2 (5) → Tier 3 (7), after which the court closed it on its own; then bridged | Every tier: broken / broken → **NOT_FULFILLED**; `appeals_upheld = 2`; status `final` at Tier 3. A fourth appeal **reverted** `[EXPECTED] the case is final` |
 
-- Both new contracts are written against the same GenVM v0.2.x Python SDK pin as the project's other four contracts (identical `Depends` hash) and use the same `[EXPECTED]` / `[LLM_ERROR]` / `[REJECTED]` conventions.
-- They compile and are intended to run in the project's **direct-mode test tier** (`contracts/tests/direct/`, the real GenVM v0.2.16 SDK with LLM replies mocked) alongside `genvm-lint` check and typecheck, the same gate that covers JudgeRouter, RedFlagCourt, EvidenceCourt and PatternLedger and that `scripts/verify.sh` runs on every CI push. The logic that direct-mode testing exercises for this milestone is: the deterministic PII and injection screens; the `_overall` derivation and `_deliverable_majority` tie-handling; the `_payload_ok` validator re-derivation; the consensus refusal gate; the appeal ladder with `appeals_upheld` and `overturned` accounting; and, on the ledger, the opt-in gate, the `score` arithmetic, `case_ref` idempotency, the appeal-driven count move, and `erase_me`.
-- The consensus **design** is checkable by reading the contract: the overall ruling is a pure function of the per-deliverable majority, so a validator can re-compute it exactly, and `_panels_agree` restricts agreement to the ruling and the refusal decision.
+The opted-in freelancer's scorecard after both bridged cases: `partial 1, not_fulfilled 1, decided_cases 2, score 25`, exactly `(0·100 + 1·50) // 2`.
 
-**Assumed / not yet done (stated plainly):**
+What the run shows that direct-mode tests could not:
 
-- **No new on-chain deployment.** SettlementCourt and ReputationLedger have **not** been deployed to studionet, Bradbury or any network, and there are **no new transaction hashes** for them. The milestone's on-chain evidence is the existing owner-deployed `JudgeRouter` at studionet `0xEe9AB3e45005E97dA53BFE570412f30D6F2C1e64` (the lineage these contracts extend) plus the GitHub diff that adds the two files. When they are deployed, this document will carry their addresses, deploy transactions and a run record in the same form as [MILESTONE_1.md](MILESTONE_1.md) and [MILESTONE_2.md](MILESTONE_2.md).
-- **The reputation bridge is exercised only in direct mode**, as a relayer calling two contracts in one process. It has not been run across two live deployments, so cross-contract timing, re-org/finality behaviour on the bridge, and the end-to-end `mark_bridged` round-trip are unverified on a real network.
-- **Cross-model agreement on this domain is unmeasured live.** The derivation-as-anchor design is specifically meant to keep validators agreeing on the ruling while their prose differs, but the real no-consensus and overturn rates for settlement cases across independent validator models have not been measured (as with every VERDICT court, this is only observed once it runs on studionet).
-- **No test counts or transaction hashes are quoted here on purpose**, because none have been produced for these two contracts yet; the figures will be filled in from a real run, not estimated.
+- **Validators agree on the derived ruling across real models.** 7 jury transactions (3-, 5- and 7-juror panels) all reached MAJORITY_AGREE, on mixed (PARTIAL), clean (FULFILLED) and negative (NOT_FULFILLED) facts.
+- **The appeal ladder and its public cost work on-chain**, including the automatic close at Tier 3 and the refusal of any further appeal.
+- **The bridge works across two live deployments**: `get_settlement_outcome` → `record_outcome` with the relayer's deterministic `case_ref` / `request_key` derivation (`relayer/src/lib/settlement.ts`, mirrored in the run script) → `mark_bridged`, and the consent gate declines an address that never opted in.
 
-## How to verify (today)
+Network note: since the November 2026 fee-aware ConsensusMain rollout, studionet rejects transactions without a fee distribution (`FeesDistributionMissing`), and time-unit allocations must sit in 30..600 (`PhaseTimeoutOutOfBounds`). The run script sends estimated, in-bounds fees with genlayer-py 0.19; the direct-mode test tier stays on its pinned SDK in a separate environment.
 
-1. **Read the two contracts.** [`contracts/settlement_court.py`](../contracts/settlement_court.py) and [`contracts/reputation_ledger.py`](../contracts/reputation_ledger.py). The module docstrings state the design and the policy reconciliation; the `_overall`, `_deliverable_majority`, `_payload_ok` and `_panels_agree` helpers are the consensus anchor; `record_outcome` is the deterministic ledger transition.
-2. **Run the test tier.** `bash scripts/verify.sh` (or `make test` / `make lint`) builds from a fresh clone and runs `genvm-lint` and the direct-mode suite against the pinned GenVM v0.2.16 SDK with the LLM mocked.
-3. **Check the lineage on-chain.** The engine these contracts extend is live and checkable now: `get_config` on `JudgeRouter` at studionet `0xEe9AB3e45005E97dA53BFE570412f30D6F2C1e64` (explorer: <https://explorer-studio.genlayer.com/address/0xEe9AB3e45005E97dA53BFE570412f30D6F2C1e64>), with the full record in [docs/LIVE_EVIDENCE.md](LIVE_EVIDENCE.md).
+## What is proven vs. what is not
 
-## Still to do before submitting as a Milestone
+**Proven (as of 2026-11-23):**
 
-1. Deploy SettlementCourt and ReputationLedger from the owner's wallet (as in [deploy/OWNER_DEPLOY.md](../deploy/OWNER_DEPLOY.md)); record addresses, deploy transactions and `get_config` here.
-2. Run a full ladder (3 → 5 → 7) on one settlement case and an opt-in → `record_outcome` → appeal-driven revision on the ledger, tracked to finality, and add the run record to `docs/live/`.
-3. Wire the web app's settlement section and point the relayer bridge at the deployments.
+- Both contracts are deployed on studionet and every path above ran live to finality (see the table and [SETTLEMENT_LIVE_EVIDENCE.md](SETTLEMENT_LIVE_EVIDENCE.md)).
+- The direct-mode tier (`contracts/tests/direct/`, real GenVM v0.2.16 SDK, model mocked) covers the PII and injection screens, the `_overall` derivation and tie handling, validator re-derivation, the refusal gate, the appeal accounting, and on the ledger the opt-in gate, score arithmetic, `case_ref` idempotency, the appeal-driven count move and `erase_me`: 44 SettlementCourt + 25 ReputationLedger tests, all passing, plus `genvm-lint` check.
+- The web app's Settlement Court page (`web/src/settlement.*`) points at the deployed addresses and reads them live; its offline tests check the deployed-but-unreachable state.
+
+**Not claimed:**
+
+- **An appeal that changes a ruling was not observed live.** In all four live cases the larger panels upheld the Tier-1 ruling, which is the expected outcome on clear facts. The overturn path and the ledger's count *move* on a revised ruling are covered by direct-mode tests only.
+- **`erase_me` was not run live**, to keep the demo scorecard readable; it is covered by direct-mode tests.
+- **Cross-model disagreement rates** on harder, genuinely ambiguous settlement cases are not measured; four cases are a demonstration, not a study.
+
+## How to verify
+
+1. **Read the run.** [SETTLEMENT_LIVE_EVIDENCE.md](SETTLEMENT_LIVE_EVIDENCE.md) links every transaction to the studionet explorer and shows the contract state read back.
+2. **Query the contracts yourself.** `get_case(1)`, `get_case(3)`, `get_settlement_outcome(3)` and `list_recent(5)` on SettlementCourt; `get_scorecard("0x4BAFF3B48319eb372a6057f79B1Ef46D954cBB13")` and `get_case("settlement-eac20a54e1-1")` on ReputationLedger.
+3. **Re-run it.** `python scripts/settlement_live_run.py --out /tmp/my-run.json` deploys fresh copies (throwaway keys are kept in the gitignored `.settlement/`) and replays the whole story (needs genlayer-py >= 0.19).
+4. **Run the test tier.** `bash scripts/verify.sh` (or `make test` / `make lint`) runs `genvm-lint` and the direct-mode suite against the pinned GenVM v0.2.16 SDK.

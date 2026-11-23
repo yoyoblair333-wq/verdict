@@ -4,10 +4,11 @@
 // 1. Pure helpers under node: ruling/deliverable label text, case cleaning,
 //    deliverable-row pairing, appeal summary, the display filter, scorecard
 //    cleaning + formatting, and address validation. No network.
-// 2. A browser tier on the BUILT site with NO network: the two contracts are
-//    not deployed yet (config addresses are ''), so the page must render a clear
-//    "not yet deployed" state, offer no write, and stay accessible. The RPC is
-//    never even contacted in this state; every non-local request is refused.
+// 2. A browser tier on the BUILT site with NO network: both contracts are
+//    deployed on studionet (2026-11-23, docs/live/settlement-run.json), so the
+//    page tries the RPC; every non-local request is refused here, so it must
+//    render a clear "network unreachable" state that still names the real
+//    deployed address, offer no write, and stay accessible.
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -143,9 +144,12 @@ test("build: dist has the settlement page, its script and stylesheet; no banned 
     const t = fs.readFileSync(path.join(here, "..", f), "utf8");
     for (const re of BANNED) assert.doesNotMatch(t, re, `${f}: ${re}`);
   }
-  // The addresses ship as '' (not deployed) so the page degrades, never invents one.
-  assert.equal(SETTLEMENT_COURT_ADDRESS, "");
-  assert.equal(REPUTATION_LEDGER_ADDRESS, "");
+  // The addresses are the real studionet deployments recorded by the live run.
+  const run = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/live/settlement-run.json"), "utf8"));
+  assert.equal(SETTLEMENT_COURT_ADDRESS, run.deploy_settlement_court_address);
+  assert.equal(REPUTATION_LEDGER_ADDRESS, run.deploy_reputation_ledger_address);
+  assert.match(SETTLEMENT_COURT_ADDRESS, /^0x[0-9a-fA-F]{40}$/);
+  assert.match(REPUTATION_LEDGER_ADDRESS, /^0x[0-9a-fA-F]{40}$/);
 });
 
 // ---------------------------------------------------------- browser tier
@@ -173,7 +177,7 @@ after(async () => {
   srv?.close();
 });
 
-/** The built page with NO network at all (both contracts are not deployed). */
+/** The built page with NO network at all (the RPC is refused). */
 async function settlementPage({ width = 375, scheme = "light" } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: 812 }, serviceWorkers: "block", colorScheme: scheme });
   const page = await ctx.newPage();
@@ -183,25 +187,38 @@ async function settlementPage({ width = 375, scheme = "light" } = {}) {
   page.on("dialog", (d) => { errors.push(`dialog opened (${d.message()})`); d.dismiss(); });
   await ctx.route((u) => !u.href.startsWith(url.slice(0, url.indexOf(BASE))), (r) => { offsite.push(r.request().url()); r.abort(); });
   await page.goto(url, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector('#courtsrc[data-state="not-deployed"]', { timeout: 30_000 });
+  await page.waitForSelector('#courtsrc[data-state="error"]', { timeout: 60_000 });
   return { ctx, page, errors, offsite };
 }
 
-test("browser (offline): not-deployed court + reputation widget degrade gracefully, never invent an address, offer no write", async () => {
+test("browser (offline): deployed court degrades to a clear unreachable state, names the real address, offers no write", async () => {
   const { ctx, page, errors, offsite } = await settlementPage();
   assert.match(await page.title(), /^Settlement Court/);
-  assert.match(await page.locator("#court-notdeployed").textContent(), /Not yet deployed/);
-  assert.match(await page.locator("#court-notdeployed").textContent(), /contracts\/settlement_court\.py/);
-  assert.match(await page.locator("#rep-notdeployed").textContent(), /Not yet deployed/);
-  assert.ok(await page.locator("#rep-addr").isDisabled(), "the lookup is disabled until the ledger is deployed");
-  assert.ok(await page.locator("#rep-go").isDisabled());
+  // The page tried the real studionet RPC (refused by this test) and says so.
+  assert.ok(offsite.some((u) => u.includes("studio.genlayer.com")), "the page reads the deployed court over the studionet RPC");
+  assert.equal(await page.locator("#court-notdeployed [data-state='not-deployed']").count(), 0, "no 'not yet deployed' box once deployed");
+  // The real deployed address is shown, linked to the explorer.
+  assert.equal(await page.locator("#courtfacts code", { hasText: SETTLEMENT_COURT_ADDRESS }).count(), 1);
+  // The reputation lookup is enabled now that the ledger exists.
+  assert.ok(!(await page.locator("#rep-addr").isDisabled()), "lookup enabled once the ledger is deployed");
   // Read-only page: a single read lookup form, no textarea, no second input.
   assert.equal(await page.locator("textarea").count(), 0, "no write form on this page");
   assert.equal(await page.locator("input").count(), 1, "only the read-only reputation lookup input");
-  // The RPC was never contacted while both contracts are undeployed.
-  assert.equal(offsite.filter((u) => u.includes("studio.genlayer.com")).length, 0, "no RPC call in the not-deployed state");
-  // No invented address anywhere on the page (the undeployed contracts have none).
-  assert.equal(await page.locator("code", { hasText: /^0x[0-9a-fA-F]{40}$/ }).count(), 0);
+  // Only the two real addresses ever appear (no invented address).
+  const shown = await page.locator("code").allTextContents();
+  for (const a of shown.filter((t) => /^0x[0-9a-fA-F]{40}$/.test(t))) {
+    assert.ok([SETTLEMENT_COURT_ADDRESS, REPUTATION_LEDGER_ADDRESS].includes(a), `unexpected address ${a}`);
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("browser (offline): a bad address in the reputation lookup is refused before any RPC call", async () => {
+  const { ctx, page, errors } = await settlementPage();
+  await page.fill("#rep-addr", "0x123");
+  await page.click("#rep-go");
+  assert.match(await page.locator("#rep-err").textContent(), /.+/);
+  assert.equal(await page.locator("#rep-addr").getAttribute("aria-invalid"), "true");
   assert.deepEqual(errors, []);
   await ctx.close();
 });
